@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Schulte Grid 世界排名競賽</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="home" class="screen active">
+      <div class="hero card">
+        <p class="eyebrow">公平競技，真實紀錄。</p>
+        <h1>Schulte Grid<br>世界排名競賽</h1>
+        <p class="desc">依序點擊 1 到 N，越快完成排名越高。手機可直接遊玩。</p>
+        <button id="startBtn" class="primary">開始挑戰</button>
+      </div>
+
+      <div class="card mode-card">
+        <div class="mode-head">
+          <span>難度</span><b id="modeLabel">5 × 5</b>
+        </div>
+        <input id="sizeRange" type="range" min="3" max="7" value="5" />
+        <div class="mode-text">數字範圍：1 ~ <span id="maxNumber">25</span></div>
+      </div>
+
+      <div class="card ranks">
+        <h2>排行榜</h2>
+        <div id="leaderboard"></div>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <header class="topbar">
+        <button id="backBtn" class="ghost">‹</button>
+        <div>
+          <div class="small">準備搜尋</div>
+          <div id="target" class="target">1</div>
+        </div>
+        <div class="timer" id="timer">0.00s</div>
+      </header>
+
+      <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+      <div id="grid" class="grid"></div>
+      <button id="endBtn" class="secondary">結束</button>
+    </section>
+
+    <section id="finish" class="screen">
+      <div class="card result">
+        <p class="eyebrow">挑戰完成</p>
+        <h1 id="finalTime">0.00s</h1>
+        <p id="rankText" class="desc"></p>
+        <input id="playerName" maxlength="14" placeholder="輸入稱號，例如 Erik" />
+        <button id="saveBtn" class="primary">儲存成績</button>
+        <button id="againBtn" class="secondary">再玩一次</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
